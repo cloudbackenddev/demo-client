@@ -1,0 +1,15 @@
+version: '3.8'
+
+services:
+  vault:
+    image: hashicorp/vault:latest
+    container_name: vault-dev
+    ports:
+      - "8200:8200"
+    cap_add:
+      - IPC_LOCK                  # Required to lock memory (HashiCorp recommendation)
+    environment:
+      VAULT_DEV_ROOT_TOKEN_ID: root          # Fixed root token = "root" (insecure – dev only!)
+      VAULT_DEV_LISTEN_ADDRESS: 0.0.0.0:8200 # Listen on all interfaces
+    command: server -dev                     # Explicitly run in dev mode
+    restart: unless-stopped
